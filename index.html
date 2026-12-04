@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="id">
+<head>
+<script>window.__HATCHABLE__&&(window.__HATCHABLE__.primaryOrigin="https://mayon-ai-builder.hatchable.site");</script>
+<script>window.__HATCHABLE__={"slug":"mayon-ai-builder","api":"/api","primaryOrigin":"https://mayon-ai-builder.hatchable.site"};</script><!-- NEXBUILD MYN local WebView mode -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914"><title>NEXBUILD MYN — App Builder</title>
+<style>
+:root{--bg:#050914;--panel:#0b172a;--line:#1b416d;--blue:#168cff;--cyan:#36d9ff;--muted:#91a8c8;--white:#edf7ff;--green:#35dfa1;--red:#ff7188}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b70 0,transparent 45%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:17px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #102747;position:sticky;top:0;background:#050914ed;backdrop-filter:blur(14px);z-index:5}
+.logo{width:42px;height:42px;border:1px solid var(--blue);border-radius:13px;display:grid;place-items:center;color:#46cfff;font-size:24px;font-weight:900;box-shadow:0 0 20px #168cff55}
+.brand{font-weight:900;letter-spacing:1px;font-size:17px}.brand span{color:var(--cyan)}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+main{max-width:760px;margin:auto;padding:22px 15px 60px}.hero{padding:13px 4px 19px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:30px;line-height:1.12;margin:9px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.card{background:linear-gradient(145deg,#0d1c34,#081020);border:1px solid var(--line);border-radius:19px;padding:17px;margin:13px 0;box-shadow:0 12px 35px #0005}
+.section{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;margin-bottom:14px}.num{width:25px;height:25px;border-radius:8px;background:#0c4b89;color:#aeeaff;display:grid;place-items:center;font-size:12px}
+label{display:block;color:#c9dcf6;font-size:12px;font-weight:700;margin:13px 0 7px}input,textarea{width:100%;border:1px solid #23456f;background:#050d1c;color:#eff8ff;border-radius:12px;padding:13px;font-size:14px;outline:none}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #36d9ff18}textarea{min-height:145px;resize:vertical;line-height:1.55}.package{font-family:monospace}
+.hint,small{color:var(--muted);font-size:11px;line-height:1.55}
+.upload{display:flex;align-items:center;gap:13px;border:1px dashed #2776b5;border-radius:14px;padding:12px;background:#07152a}.preview{width:64px;height:64px;flex:0 0 64px;border-radius:16px;border:1px solid #287fc5;background:#061329;display:grid;place-items:center;overflow:hidden;color:#4bcfff;font-size:26px;font-weight:900}.preview img{width:100%;height:100%;object-fit:cover}.btn{border:1px solid #2465a1;background:#0b2343;color:#dff5ff;padding:11px 14px;border-radius:11px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#0878ed,#04b8e9);border:0;color:white;box-shadow:0 0 20px #0878ed55}.btn:disabled{opacity:.5;cursor:not-allowed}.full{width:100%;padding:15px;font-size:14px;margin-top:15px}
+.status{display:none;padding:12px;border-radius:11px;font-size:12px;margin-top:12px;line-height:1.5}.status.show{display:block}.status.err{background:#3b1320;color:#ffb8c4;border:1px solid #81354a}.status.ok{background:#0b302b;color:#9cf3d6;border:1px solid #176b5a}.status.wait{background:#102747;color:#bde6ff;border:1px solid #1d5d92}
+#result{display:none}.pill{font-size:10px;color:#a9e8ff;border:1px solid #205b88;border-radius:30px;padding:5px 8px}.resulthead{display:flex;justify-content:space-between;align-items:center;gap:10px}.summary{background:#030914;border:1px solid #19395e;border-radius:12px;padding:14px;color:#d6eaff;font-size:13px;line-height:1.65}.download{display:none;margin-top:14px;text-decoration:none;text-align:center}.download.show{display:block}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.meta div{padding:10px;border-radius:10px;background:#07152a;border:1px solid #173a60;min-width:0}.meta div:last-child{grid-column:1/-1}.meta b{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.meta span{font-size:12px;overflow-wrap:anywhere}
+#liveCoding{display:block}.workspace{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}.file-list{display:flex;flex-direction:column;gap:7px;max-height:210px;overflow:auto}.file-item{width:100%;text-align:left;border:1px solid #1a4167;background:#061326;color:#bcd8f4;padding:10px 11px;border-radius:10px;font:11px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;cursor:pointer}.file-item.active{border-color:#27bfff;background:#0a2a4a;color:#effaff}.file-item small{display:block;color:#69dfad;margin-top:4px}.quota-live{background:linear-gradient(110deg,#092746,#071426);border:1px solid #1d5b89;border-radius:13px;padding:13px;margin:12px 0}.quota-live-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.quota-live strong{color:var(--cyan);font-size:18px}.quota-meter{height:7px;background:#102a46;border-radius:20px;overflow:hidden;margin-top:10px}.quota-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#168cff,#36d9ff);transition:width .25s}.stage-track{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0}.stage-step{font-size:9px;text-align:center;color:#718ba9;padding:9px 3px;border:1px solid #18395b;border-radius:9px;background:#061326}.stage-step.active{color:#ffe08a;border-color:#a8792b;background:#241d10}.stage-step.done{color:#75edbd;border-color:#176b5a;background:#09251f}.terminal{background:#020711;border:1px solid #17395c;border-radius:12px;padding:12px;font:11px/1.7 monospace;color:#9edcff;max-height:150px;overflow:auto;white-space:pre-wrap}.terminal .done{color:#59e6ad}.terminal .active{color:#ffe08a}.terminal .error{color:#ff91a4}.codebar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.codebar select{flex:1;min-width:0;background:#07152a;color:#dff5ff;border:1px solid #23456f;border-radius:9px;padding:10px;font-size:11px}.codeview{margin-top:9px;background:#020711;border:1px solid #17395c;border-radius:12px;overflow:auto;max-height:360px}.codeview pre{margin:0;padding:13px;color:#b9e5ff;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:2}.codehint{font-size:10px;color:var(--muted);margin-top:8px} footer{text-align:center;color:#617b9d;font-size:10px;padding:22px;letter-spacing:1px}
+.topnav{margin-left:auto;display:flex;gap:6px}.navbtn{border:1px solid #1b416d;background:#08172b;color:#91a8c8;border-radius:9px;padding:9px 11px;font-size:10px;font-weight:800;letter-spacing:1px}.navbtn.active{background:#0b3e70;border-color:#168cff;color:#eaf8ff}.info-card{background:linear-gradient(145deg,#0d1c34,#081020);border:1px solid var(--line);border-radius:19px;padding:20px;margin:13px 0}.info-link{display:block;color:#54caff;text-decoration:none;border:1px solid #1b416d;background:#07152a;padding:14px;border-radius:12px;margin-top:10px;font-size:13px;font-weight:700}body.show-info main>*:not(#infoPage){display:none!important}body.show-info #infoPage{display:block!important}body.show-history main>*:not(#historyPage){display:none!important}body.show-history #historyPage{display:block!important}body.show-report main>*:not(#reportPage){display:none!important}body.show-report #reportPage{display:block!important}.report-status{padding:11px;border:1px solid #24547b;border-radius:11px;background:#081a2e;color:#bfeaff;font-size:12px;line-height:1.55;margin-top:10px}.report-entry{border:1px solid #1b416d;background:#07152a;border-radius:12px;padding:13px;margin:10px 0}.report-entry b{display:block;font-size:13px}.report-entry small{display:block;margin-top:6px;line-height:1.6}.history-empty{padding:18px;text-align:center;border:1px dashed #294763;border-radius:12px;color:#91a8c8;font-size:12px}.history-item{border:1px solid #1b416d;background:#07152a;border-radius:13px;padding:13px;margin:10px 0}.history-item b{display:block;color:#eaf7ff;font-size:13px;overflow-wrap:anywhere}.history-meta{font-size:10px;color:#91a8c8;line-height:1.7;margin:7px 0}.history-download{display:block;text-align:center;text-decoration:none;background:linear-gradient(100deg,#0878ed,#04b8e9);color:white;padding:11px;border-radius:10px;font-size:12px;font-weight:800}.history-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:9px;margin-top:12px}.history-download{margin:0;border:0;cursor:pointer}.history-edit{border:1px solid #2876a9;border-radius:10px;background:#0b2138;color:#bceaff;padding:11px;font-size:12px;font-weight:900;cursor:pointer}.history-edit:disabled{opacity:.4;cursor:not-allowed}.history-item{padding:15px;background:linear-gradient(145deg,#0b1b30,#071222);border-color:#245078}.history-item b{font-size:14px}.history-meta{overflow-wrap:anywhere}@media(min-width:650px){main{padding-top:32px}.hero h1{font-size:37px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card{margin:0}}
+.control-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.quota-box{grid-column:1/-1;background:linear-gradient(110deg,#0b2747,#081426);border:1px solid #1b5b88;border-radius:15px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.quota-label{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800}.quota-value{font-size:17px;font-weight:900;color:var(--cyan);margin-top:5px}.quota-note{font-size:10px;color:var(--muted);line-height:1.4;text-align:right}.control-btn{border:1px solid #2465a1;border-radius:12px;padding:14px;font-weight:900;letter-spacing:1px;font-size:13px;cursor:pointer}.control-btn.start{background:linear-gradient(100deg,#0878ed,#04b8e9);border:0;color:white}.control-btn.stop{background:#311522;border-color:#85364b;color:#ff9caf}.control-btn:disabled{opacity:.45;cursor:not-allowed}.anime-banner{position:relative;isolation:isolate;overflow:hidden;min-height:150px;margin:0 0 18px;border:1px solid #24598c;border-radius:18px;background:radial-gradient(ellipse at 78% 50%,#1b70b9 0,transparent 42%),linear-gradient(115deg,#071326 0%,#0b2c51 52%,#071326 100%);box-shadow:0 12px 30px #0006}.anime-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 34px,#55caff0b 35px 37px)}.anime-banner-copy{position:relative;z-index:2;padding:23px 18px;max-width:65%}.anime-banner-kicker{font-size:9px;letter-spacing:2.5px;color:#77dcff;font-weight:900}.anime-banner-title{font-size:clamp(19px,5vw,27px);font-weight:900;line-height:1.08;letter-spacing:.5px;margin:8px 0 5px;color:#f2f9ff}.anime-banner-title span{color:#53cfff}.anime-banner-sub{font-size:10px;line-height:1.5;color:#a9c9e8;letter-spacing:.4px}.anime-banner-art{position:absolute;right:0;bottom:0;width:47%;height:100%;z-index:1;pointer-events:none}.anime-banner-art svg{width:100%;height:100%;display:block}.anime-banner-glow{position:absolute;width:115px;height:115px;border-radius:50%;right:13%;top:15%;background:#39baff35;filter:blur(24px)}@media(max-width:390px){.anime-banner{min-height:135px}.anime-banner-copy{padding:19px 14px;max-width:68%}.anime-banner-sub{font-size:9px}}
+/* MINATO BANNER MOTION */
+    .anime-banner{animation:bannerGlow 9s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:box-shadow}
+    .anime-banner-art svg{transform-origin:55% 90%;animation:minatoFloat 8.5s cubic-bezier(.42,0,.58,1) infinite;filter:drop-shadow(0 0 13px #28bfff55);will-change:transform}
+    .anime-banner-glow{animation:minatoPulse 7s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:opacity,transform}
+    .anime-banner:after{content:"";position:absolute;inset:-40% -60%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#6bdcff18 49%,#8eeaff55 50%,#6bdcff18 51%,transparent 58%);transform:translate3d(-75%,0,0);animation:blueSweep 12s cubic-bezier(.4,0,.2,1) infinite;will-change:transform}
+    @keyframes minatoFloat{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}12%{transform:translate3d(-1px,-1px,0) rotate(-.15deg)}25%{transform:translate3d(-3px,-3px,0) rotate(-.45deg)}38%{transform:translate3d(-4px,-5px,0) rotate(-.65deg)}50%{transform:translate3d(-2px,-6px,0) rotate(-.25deg)}62%{transform:translate3d(1px,-5px,0) rotate(.25deg)}75%{transform:translate3d(3px,-3px,0) rotate(.55deg)}88%{transform:translate3d(2px,-1px,0) rotate(.25deg)}}
+    @keyframes minatoPulse{0%,100%{opacity:.48;transform:scale(.94)}50%{opacity:.82;transform:scale(1.04)}}
+    @keyframes blueSweep{0%,12%{transform:translate3d(-75%,0,0)}78%,100%{transform:translate3d(75%,0,0)}}
+    @keyframes bannerGlow{from{box-shadow:0 12px 30px #0006,0 0 8px #168cff18}to{box-shadow:0 12px 32px #0008,0 0 20px #168cff30}}
+    @media(prefers-reduced-motion:reduce){.anime-banner,.anime-banner-art svg,.anime-banner-glow,.anime-banner:after{animation:none!important}}
+    /* NEXBUILD MYN DASHBOARD REDESIGN v124 */
+    main{display:flex;flex-direction:column;gap:12px}
+    .anime-banner{display:block!important}.hero{display:block!important}
+    .control-panel{order:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0}
+    .quota-box{grid-column:1/-1;min-height:76px}
+    .control-btn{min-height:52px}
+    #liveCoding{display:block!important;order:2;margin:0;border-color:#167fbd;background:linear-gradient(155deg,#0c1d35,#07101f);padding:16px}
+    main > section.card:not(#liveCoding){order:3}
+    main > .two{order:4}
+    #status{order:5}
+    #result{order:6}
+    main > section.hint{order:7}
+    #liveCoding .resulthead:first-child{padding-bottom:12px;border-bottom:1px solid #183d61}
+    #liveCoding .section{font-size:16px;letter-spacing:.5px}
+    .quota-live{margin:14px 0;background:linear-gradient(110deg,#092d50,#071426);padding:16px}
+    .quota-live strong{font-size:25px}
+    .stage-track{gap:6px}
+    .stage-step{font-size:9px;min-height:48px;display:grid;align-content:center;line-height:1.5}
+    .workspace{grid-template-columns:1fr;gap:14px}
+    .file-list{max-height:180px}
+    .file-item{font-size:12px;padding:12px}
+    .codeview{max-height:300px}
+    .codeview pre{font-size:11px}
+    .terminal{max-height:190px;font-size:11px}
+    .card{border-radius:16px}
+    @media(min-width:700px){.workspace{grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr)}}
+    @media(max-width:390px){main{padding-left:12px;padding-right:12px}.stage-step{font-size:8px;padding:7px 1px}.control-btn{font-size:12px}}
+    /* BACKEND PIPELINE VISUAL */
+    .engine-map{margin:14px 0;padding:14px;border:1px solid #1b4b73;border-radius:14px;background:linear-gradient(150deg,#081a30,#050d19)}
+    .engine-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+    .engine-heading b{display:block;color:#eaf7ff;font-size:13px;letter-spacing:.5px;margin-top:4px}
+    .engine-flow{display:flex;flex-direction:column;gap:7px}
+    .engine-node{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px;border:1px solid #173b5d;border-radius:11px;background:#071426}
+    .engine-node:not(:last-child):after{content:"↓";position:absolute;left:20px;bottom:-13px;z-index:2;color:#37cfff;font-size:12px;font-weight:900}
+    .engine-node i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#0d3d68;color:#8de5ff;font-size:11px;font-style:normal;font-weight:900}
+    .engine-node b{display:block;color:#e2f3ff;font-size:10px;letter-spacing:.45px}
+    .engine-node small{display:block;margin-top:4px;color:#91a9c5;font-size:10px;line-height:1.45}
+    .engine-node em{font-size:8px;font-style:normal;color:#60d9ff;border:1px solid #1a5279;border-radius:20px;padding:5px 6px;white-space:nowrap}
+    .engine-note{margin-top:11px;padding:10px;border-radius:9px;background:#101d2e;color:#a8bdd4;font-size:10px;line-height:1.55}
+    @media(max-width:390px){.engine-map{padding:11px}.engine-node{grid-template-columns:27px minmax(0,1fr);gap:8px}.engine-node em{grid-column:2;justify-self:start}.engine-node:not(:last-child):after{left:18px}}
+    .job-monitor{margin-top:14px;padding:14px;border:1px solid #1d5b83;border-radius:13px;background:#08182b}
+    .job-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .job-grid>div{min-width:0;padding:10px;border-radius:9px;background:#0d223a;border:1px solid #183c5b}
+    .job-grid small{display:block;color:#85a4c2;font-size:9px;letter-spacing:.5px}
+    .job-grid b{display:block;margin-top:5px;color:#e3f6ff;font-size:12px;overflow-wrap:anywhere}
+    #jobIdView{font-size:10px}
+    .queue-track{height:5px;margin-top:12px;border-radius:8px;background:#142a40;overflow:hidden}
+    .queue-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#078bff,#36d8f2);transition:width .25s}
+    .public-queue{margin-top:14px;padding:14px;border:1px solid #24547b;border-radius:14px;background:linear-gradient(155deg,#091b30,#060f1d)}
+    .queue-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+    .queue-summary span{padding:9px 5px;text-align:center;border:1px solid #193c5b;border-radius:9px;background:#0d2239;color:#8faecb;font-size:8px;letter-spacing:.35px}
+    .queue-summary b{display:block;margin-top:5px;color:#e8f7ff;font-size:18px}
+    .public-queue-list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow:auto}
+    .queue-job{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px;border:1px solid #173956;border-radius:10px;background:#081729}
+    .queue-number{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#10385b;color:#9ce8ff;font-size:11px;font-weight:900}
+    .queue-job b{display:block;color:#e5f4ff;font-size:11px;overflow-wrap:anywhere}
+    .queue-job small{display:block;color:#88a4bf;font-size:9px;margin-top:4px}
+    .queue-status{font-size:8px;font-weight:800;white-space:nowrap;padding:5px 7px;border-radius:20px;background:#183a52;color:#8de5ff}
+    .queue-status.building{background:#493614;color:#ffd88b}
+    .queue-empty{padding:18px 10px;text-align:center;color:#8ba5bf;font-size:11px;border:1px dashed #294763;border-radius:10px}
+    .queue-footnote{margin-top:10px;color:#7892ad;font-size:9px;line-height:1.5}
+    @media(max-width:390px){.public-queue{padding:11px}.queue-summary span{font-size:7px}.queue-job{grid-template-columns:25px minmax(0,1fr);}.queue-status{grid-column:2;justify-self:start}}
+    /* APK / WEBSITE MODE */
+    .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 8px}
+    .mode-choice{min-height:58px;border:1px solid #245b89;border-radius:13px;background:linear-gradient(145deg,#0c1e35,#071326);color:#b9d8f5;font-size:14px;font-weight:900;letter-spacing:1px;cursor:pointer}
+    .mode-choice.active{border-color:#25c8ff;background:linear-gradient(110deg,#0878ed,#04a9d7);color:white;box-shadow:0 0 20px #0878ed35}
+    #websitePage{display:none}
+    body.mode-web .anime-banner,body.mode-web .hero,body.mode-web .control-panel,body.mode-web main>.card:not(#websitePage),body.mode-web main>.two,body.mode-web #build,body.mode-web #status,body.mode-web #liveCoding,body.mode-web #result,body.mode-web main>.hint{display:none!important}
+    body.mode-web #websitePage{display:block!important}
+    .url-preview{display:flex;align-items:center;gap:0;overflow:hidden;border:1px solid #245b89;border-radius:12px;background:#030b18}
+    .url-preview input{border:0;border-radius:0;min-width:0;flex:1;background:transparent}
+    .url-suffix{padding:0 12px;color:#62d9ff;font-weight:800;font-size:13px;white-space:nowrap}
+    .visibility-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .visibility-option{border:1px solid #23456f;background:#07152a;color:#b9d8f5;border-radius:11px;padding:12px;text-align:center;font-size:12px;font-weight:800;cursor:pointer}
+    .visibility-option.active{border-color:#36d9ff;background:#0b3152;color:#fff}
+    .web-note{padding:12px;border:1px solid #765d28;background:#241d10;color:#f6d99a;border-radius:11px;font-size:11px;line-height:1.55;margin-top:12px}
+    .web-status{display:none;margin-top:12px;padding:12px;border:1px solid #765d28;background:#241d10;color:#f6d99a;border-radius:11px;font-size:12px;line-height:1.55}
+    .web-status.show{display:block}
+    </style>
+</head>
+<body>
+<header><div class="logo">N</div><div><div class="brand">NEXBUILD <span>MYN</span></div><div class="sub">NEXBUILD APP BUILDER</div></div><nav class="topnav"><button class="navbtn active" id="tabBuilder" type="button">BUILDER</button><button class="navbtn" id="tabInfo" type="button">INFO</button><button class="navbtn" id="tabHistory" type="button">RIWAYAT</button><button class="navbtn" id="tabReport" type="button">LAPORAN</button></nav></header>
+<main>
+
+
+<section class="mode-switch" aria-label="Pilih jenis builder">
+<button type="button" class="mode-choice active" id="modeApk">▣ APK BUILDER</button>
+<button type="button" class="mode-choice" id="modeWeb">⌘ WEBSITE BUILDER</button>
+</section>
+<section class="card" id="websitePage">
+ <div class="eyebrow">NEXBUILD MYN · WEBSITE STUDIO</div>
+ <h2 style="margin:8px 0 5px;font-size:23px">Buat website dari prompt.</h2>
+ <p class="hint">Tentukan nama, alamat, dan akses website. Builder website terpisah dari proses APK.</p>
+ <label for="webName">NAMA WEBSITE</label>
+ <input id="webName" maxlength="60" placeholder="Contoh: Toko Online Mayon">
+ <label for="webSlug">ALAMAT WEBSITE</label>
+ <div class="url-preview"><input id="webSlug" maxlength="40" placeholder="tokoku" autocomplete="off"><span class="url-suffix">.hatchable.site</span></div>
+ <div class="hint" style="margin-top:7px">Ketik nama alamat saja, tanpa https:// dan tanpa akhiran domain.</div>
+ <label>AKSES WEBSITE</label>
+ <div class="visibility-row">
+  <button type="button" class="visibility-option active" id="webPublic">🌐 PUBLIK</button>
+  <button type="button" class="visibility-option" id="webPrivate">🔒 PRIVATE</button>
+ </div>
+ <div class="hint" id="webVisibilityHint" style="margin-top:8px">Publik: siapa pun yang memiliki alamat dapat membuka website.</div>
+ <label for="webPrompt">PROMPT WEBSITE</label>
+ <textarea id="webPrompt" maxlength="5000" placeholder="Jelaskan website yang ingin dibuat, halaman, fitur, warna, dan desainnya..."></textarea>
+ <div class="hint"><span id="webCount">0</span>/5000 karakter</div>
+ <button class="btn primary full" id="webCreate" type="button">✦ BUAT WEBSITE</button>
+ <div class="web-status" id="webStatus" role="status"></div>
+ <div class="web-note">Info alamat: format nama.hatchable.site memerlukan dukungan wildcard subdomain dari hosting. Backend NEXBUILD yang sekarang belum menyediakan pembuatan subdomain otomatis, jadi tombol ini tidak akan mengaku berhasil atau membuat alamat palsu.</div>
+</section>
+<section class="anime-banner" aria-label="NEXBUILD MYN anime banner"><div class="anime-banner-glow"></div><div class="anime-banner-copy"><div class="anime-banner-kicker">NEXBUILD MYN • APP BUILDER</div><div class="anime-banner-title">BUILD YOUR<br><span>OWN ANDROID APP</span></div><div class="anime-banner-sub">Dari ide sederhana menjadi aplikasi Android.</div></div><div class="anime-banner-art" aria-hidden="true"><svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42bfff"/><stop offset="1" stop-color="#07518e"/></linearGradient><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a1"/><stop offset="1" stop-color="#e5a92e"/></linearGradient></defs><path d="M90 170Q94 119 117 99L157 94Q190 111 213 170Z" fill="url(#cloak)" stroke="#83d9ff" stroke-width="1.5"/><path d="M116 107L143 131L164 103L178 170H103Z" fill="#0b2345" opacity=".8"/><path d="M119 97Q111 80 116 58Q120 27 151 23Q183 27 187 60L179 100L158 115L132 108Z" fill="#f0c18c" stroke="#e8b27e" stroke-width="1.5"/><path d="M113 65L91 49L112 46L96 29L125 37L122 12L143 31L157 5L166 31L190 16L181 43L207 38L185 58L188 76L174 63L165 44L149 56L134 43L123 68Z" fill="url(#hair)" stroke="#ffdf75" stroke-width="1.5"/><path d="M129 76Q139 70 148 76M160 76Q169 70 177 76" fill="none" stroke="#563c32" stroke-width="2" stroke-linecap="round"/><path d="M150 87Q158 91 165 86" fill="none" stroke="#9b5c4b" stroke-width="1.5" stroke-linecap="round"/><path d="M119 102L139 117L151 108L165 117L181 100" fill="none" stroke="#b7eaff" stroke-width="2"/><path d="M101 126L78 111L87 143L104 151M190 122L215 105L207 143L190 151" fill="none" stroke="#55caff" stroke-width="3" opacity=".8"/><path d="M14 144L60 110M24 165L69 128M202 36L229 13M207 56L239 39" stroke="#6edaff" stroke-width="2" opacity=".6"/></svg></div></section>
+<section class="hero"><div class="eyebrow">✦ PROMPT TO ANDROID APP</div><h1>Ide kamu. <span style="color:var(--cyan)">Jadi aplikasi.</span></h1><p>Tulis aplikasi yang kamu inginkan. NEXBUILD menyiapkan proyek Android, lalu membangunnya menjadi APK yang siap diunduh.</p></section>
+<section class="control-panel" aria-label="Status NEXBUILD"><div class="quota-box"><div><div class="quota-label">STATUS NEXBUILD</div><div class="quota-value">SIAP</div></div><div class="quota-note">Proses pembuatan<br>dipantau di NEXBUILD</div></div></section>
+<section class="card">
+<div class="section"><span class="num">01</span> Identitas aplikasi</div>
+<label for="appName">NAMA APLIKASI</label><input id="appName" maxlength="60" placeholder="Contoh: MYN Notes">
+<label for="packageName">PACKAGE ANDROID</label><input id="packageName" class="package" maxlength="180" value="com.myn.aplikasiku"><div class="hint">Contoh: com.myn.notes. Gunakan nama package unik.</div>
+</section>
+<div class="two">
+<section class="card">
+<div class="section"><span class="num">02</span> Prompt Aplikasi</div>
+<label for="prompt">JELASKAN APLIKASI YANG KAMU MAU</label>
+<textarea id="prompt" maxlength="12000" placeholder="Contoh: Buat aplikasi catatan dengan beranda, tambah catatan, kategori, pencarian, tema gelap, dan penyimpanan lokal."></textarea>
+<div class="hint"><span id="count">0</span>/12000 karakter</div>
+</section>
+<section class="card">
+<div class="section"><span class="num">03</span> Ikon aplikasi</div>
+<div class="upload"><div class="preview" id="preview">N</div><div style="min-width:0"><div class="hint" id="imageName">Belum ada gambar dipilih</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px"><button class="btn" id="gallery">Pilih gambar</button><button class="btn" id="removeImage">Hapus</button></div></div></div>
+<input type="file" id="galleryInput" accept="image/png,image/jpeg,image/webp" hidden>
+<p class="hint">Gunakan ikon milikmu. Format PNG/JPG/WebP, maksimal sekitar 1 MB.</p>
+</section>
+</div>
+<button class="btn primary full" id="build">✦ BUAT APLIKASI</button>
+<div id="status" class="status"></div>
+<section class="card" id="liveCoding"><div class="resulthead"><div class="section" style="margin:0"><span class="num">LIVE</span> NEXBUILD MYN PROCESS</div><span class="pill" id="liveBadge">MENUNGGU</span></div>
+    <div class="engine-map">
+      <div class="engine-heading"><div><div class="quota-label">NEXBUILD MYN · SYSTEM PIPELINE</div><b>ALUR KERJA BACKEND & APK</b></div><span class="pill">7 TAHAP</span></div>
+      <div class="engine-flow">
+        <div class="engine-node"><i>01</i><div><b>PROMPT INPUT</b><small>Nama, package, deskripsi fitur, dan ikon diterima.</small></div><em>FORM</em></div>
+        <div class="engine-node"><i>02</i><div><b>NEXBUILD PLANNER</b><small>Menyusun kebutuhan, desain, layar, dan rencana source.</small></div><em>GENERATE PLAN</em></div>
+        <div class="engine-node"><i>03</i><div><b>CODE GENERATOR</b><small>Membuat source modular per file; output yang terpotong dapat dilanjutkan otomatis.</small></div><em>GENERATE FILE</em></div>
+        <div class="engine-node"><i>04</i><div><b>SOURCE PREFLIGHT</b><small>Memeriksa kelengkapan file, package, struktur Java, pasangan kurung, dan aturan keamanan.</small></div><em>VALIDATION</em></div>
+        <div class="engine-node"><i>05</i><div><b>BUILD QUEUE · HATCHABLE</b><small>Menyimpan pekerjaan dan mengatur giliran worker.</small></div><em>QUEUE / WORKER</em></div>
+        <div class="engine-node"><i>06</i><div><b>GITHUB ACTIONS · GRADLE</b><small>Menyusun project Android, menjalankan kompilasi, dan membuat artifact jika berhasil.</small></div><em>ANDROID BUILD</em></div>
+        <div class="engine-node"><i>07</i><div><b>APK ARTIFACT · DOWNLOAD</b><small>Backend mengambil ZIP hasil build dan mengirimkannya ke tombol unduh.</small></div><em>ZIP READY</em></div>
+      </div>
+      <div class="engine-note">Catatan: tahap pemeriksaan source adalah validasi dasar, bukan jaminan kompilasi. Keberhasilan APK baru dipastikan setelah GitHub Actions selesai dengan status sukses dan artifact ditemukan.</div>
+      <div class="job-monitor" id="jobMonitor">
+        <div class="engine-heading"><div><div class="quota-label">NEXBUILD MYN · LIVE BUILD MONITOR</div><b>STATUS PROSES NEXBUILD MYN</b></div><span class="pill" id="jobState">BELUM ADA JOB</span></div>
+        <div class="job-grid">\n          <div style="grid-column:1/-1;border-color:#2375a8;background:#0b2a46"><small>NAMA APK YANG SEDANG DIPROSES</small><b id="jobApkName">Belum ada build aktif</b></div>
+          <div><small>ID PEKERJAAN</small><b id="jobIdView">—</b></div>
+          <div><small>POSISI ANTREAN</small><b id="queuePosition">—</b></div>
+          <div><small>TAHAP BACKEND</small><b id="jobStage">Menunggu START</b></div>
+          <div><small>PERCOBAAN WORKER</small><b id="jobAttempts">—</b></div>
+        </div>
+        <div class="queue-track"><span id="queueMeter"></span></div>
+        <div class="engine-note" id="queueMessage">Saat pengguna menekan START, job akan masuk antrean bersama job pengguna lain.</div>
+      </div>
+      <div class="public-queue" id="publicQueue">
+        <div class="engine-heading"><div><div class="quota-label">GLOBAL BUILD QUEUE</div><b>ANTREAN YANG MENUNGGU BUILD</b></div><span class="pill" id="queueLiveBadge">LIVE</span></div>
+        <div class="queue-summary"><span>MENUNGGU <b id="queueWaiting">0</b></span><span>SEDANG DIPROSES <b id="queueProcessing">0</b></span><span>TOTAL AKTIF <b id="queueTotal">0</b></span></div>
+        <div class="public-queue-list" id="publicQueueList"><div class="queue-empty">Memuat antrean build...</div></div>
+        <div class="queue-footnote">Daftar ini menampilkan nama aplikasi dan status antrean secara publik. Data pemilik, perangkat, dan source code tidak ditampilkan.</div>
+      </div>
+    </div>
+    <div class="quota-live"><div class="quota-live-top"><div><div class="quota-label">TOKEN TERPAKAI · SESI INI</div><strong id="tokenUsed">0</strong> <span class="hint">token</span></div><div class="quota-note" id="tokenBreakdown">Input 0 · Output 0<br>Data aktual provider</div></div><div class="quota-meter"><span id="tokenMeter"></span></div></div><div class="stage-track"><div class="stage-step" id="stageAnalyze">01<br>CEK KEAMANAN</div><div class="stage-step" id="stageCode">02<br>BUAT SOURCE</div><div class="stage-step" id="stageCheck">03<br>CEK SOURCE</div><div class="stage-step" id="stageBuild">04<br>BANGUN APK</div><div class="stage-step" id="stageDone">05<br>SELESAI</div></div><div class="workspace"><div><div class="resulthead"><b style="font-size:12px">DAFTAR FILE SOURCE</b><span class="pill" id="fileCount">0 FILE</span></div><div class="file-list" id="fileList"><div class="hint">File akan muncul saat NEXBUILD mulai membuat source.</div></div></div><div><div class="codebar"><b style="font-size:12px">SOURCE CODE</b><select id="codeFiles" aria-label="Pilih file kode" style="max-width:45%"><option value="">Pilih file</option></select></div><div class="codeview"><pre id="codeView">// Source code akan tampil di sini.</pre></div><div class="codehint">Source proyek yang disiapkan NEXBUILD dan diteruskan ke proses build.</div></div></div><div style="margin-top:15px"><b style="font-size:12px">LIVE CODING LOG</b><div class="terminal" id="progressLog" style="margin-top:8px">[NEXBUILD] Siap membuat aplikasi...</div></div></section> <section class="card" id="result">
+<div class="resulthead"><div class="section" style="margin:0"><span class="num">04</span> Hasil aplikasi</div><span class="pill" id="buildBadge">DIPROSES</span></div>
+<div class="meta"><div><b>NAMA APK</b><span id="metaName">—</span></div><div><b>PACKAGE</b><span id="metaPackage">—</span></div><div><b>UKURAN FILE ZIP (TERKOMPRESI)</b><span id="metaSize">Menunggu build selesai</span></div></div>
+<div class="summary" id="summary" style="margin-top:12px">Menyiapkan proyek Android...</div>
+<a class="btn primary full download" id="download" href="#" role="button">↓ UNDUH APK (.ZIP)</a>
+<p class="hint" id="downloadHint" style="display:none">Ukuran yang ditampilkan adalah ukuran arsip ZIP dari GitHub. Ukuran APK setelah diekstrak dapat berbeda karena kompresi. Ekstrak ZIP untuk mendapatkan file APK, lalu pasang di perangkat Android.</p>
+</section>
+<section class="hint" style="padding:8px 5px 15px">🔒 NEXBUILD MYN hanya membuat aplikasi aman. Permintaan malware, RAT, spyware, pencurian data, cheat, dan fitur berbahaya akan ditolak.</section>
+</div>
+<section id="infoPage" class="info-card" style="display:none"><div class="eyebrow">NEXBUILD MYN</div><h2 style="margin:9px 0;color:var(--white)">INFO MAYON</h2><p class="hint">AI Application Builder untuk membantu membuat proyek aplikasi Android dari prompt. Isi nama aplikasi, package, dan deskripsi fitur di halaman BUILDER.</p><a class="info-link" href="https://whatsapp.com/channel/0029Vb7YSQO0AgW6egCHE242" rel="noopener">WHATSAPP CHANNEL MAYON</a><a class="info-link" href="https://www.tiktok.com/@mayon_mobi" rel="noopener">TIKTOK @MAYON_MOBI</a><p class="hint" style="margin-top:16px">NEXBUILD MYN · BUILD SMART · BUILD SAFE</p></section>
+<section id="historyPage" class="info-card" style="display:none"><div class="eyebrow">BUILD ARCHIVE</div><h2 style="margin:9px 0;color:var(--white)">RIWAYAT BUILD</h2><p class="hint">Hanya build yang berhasil dan memiliki link unduhan akan disimpan di perangkat ini.</p><div id="historyList"><div class="history-empty">Belum ada build berhasil yang tersimpan.</div></div></section>
+<section id="reportPage" class="info-card" style="display:none"><div class="eyebrow">NEXBUILD MYN · SUPPORT CENTER</div><h2 style="margin:9px 0;color:var(--white)">LAPORKAN BUG</h2><p class="hint">Kirim masalah yang kamu temukan. Backend menyimpan laporan dan menjalankan pemeriksaan otomatis. Riwayat tersimpan di perangkat ini.</p><label for="reportCategory">KATEGORI</label><select id="reportCategory" style="width:100%;border:1px solid #23456f;background:#050d1c;color:#eff8ff;border-radius:12px;padding:13px"><option value="Build APK">Build APK</option><option value="Generate Source">Generate Source</option><option value="Tampilan / Tombol">Tampilan / Tombol</option><option value="Download">Download</option><option value="Key / Akun">Key / Akun</option><option value="Lainnya">Lainnya</option></select><label for="reportTitle">JUDUL MASALAH</label><input id="reportTitle" maxlength="100" placeholder="Contoh: Tombol unduh tidak merespons"><label for="reportDescription">PENJELASAN</label><textarea id="reportDescription" maxlength="3000" placeholder="Jelaskan langkah yang dilakukan, pesan error, dan hasil yang seharusnya terjadi." style="min-height:120px"></textarea><button class="btn primary full" id="sendReport" type="button">KIRIM LAPORAN</button><div class="report-status" id="reportMessage" style="display:none" role="status"></div><div class="resulthead" style="margin-top:22px"><b>RIWAYAT LAPORAN</b><button class="btn" id="refreshReports" type="button">PERBARUI STATUS</button></div><div id="reportHistory"><div class="history-empty">Belum ada laporan.</div></div><p class="hint">Status DITERIMA berarti laporan lolos pemeriksaan NEXBUILD, bukan berarti kode aplikasi sudah otomatis diperbaiki.</p></section>
+</main>
+<footer>NEXBUILD MYN · BUILD SMART · BUILD SAFE</footer>
+<script>
+const API_BASE=window.location.origin;
+// KEY pengguna tidak digunakan.
+const $=id=>document.getElementById(id);
+function switchPage(page){document.body.classList.remove('show-info','show-history','show-report');['tabBuilder','tabInfo','tabHistory','tabReport'].forEach(id=>$(id).classList.toggle('active',id==='tab'+page));if(page==='Info')document.body.classList.add('show-info');if(page==='History'){document.body.classList.add('show-history');renderBuildHistory();}if(page==='Report'){document.body.classList.add('show-report');renderReportHistory();}}
+$('tabBuilder').onclick=()=>switchPage('Builder');$('tabInfo').onclick=()=>switchPage('Info');$('tabHistory').onclick=()=>switchPage('History');$('tabReport').onclick=()=>switchPage('Report');
+const REPORT_HISTORY_KEY='nexbuild_myn_report_history_v1';
+function getReportHistory(){try{const v=JSON.parse(localStorage.getItem(REPORT_HISTORY_KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function saveReportHistory(item){const items=getReportHistory().filter(x=>x.token!==item.token);items.unshift(item);localStorage.setItem(REPORT_HISTORY_KEY,JSON.stringify(items.slice(0,30)));}
+function reportStatusText(status){return ({queued:'MENUNGGU ANALISIS',analyzing:'NEXBUILD SEDANG MENGANALISIS',accepted:'DITERIMA · ANALISIS SELESAI',skipped:'PERLU PENJELASAN LEBIH JELAS',rejected:'DITOLAK · TIDAK RELEVAN',worker_error:'ANALISIS TERGANGGU'}[status]||String(status||'STATUS BELUM DIKETAHUI').toUpperCase());}
+async function refreshOneReport(item,card){const state=card.querySelector('[data-report-state]');const detail=card.querySelector('[data-report-detail]');try{const data=await api('/api/bug-reports?trackingToken='+encodeURIComponent(item.token));const report=data.report||{};state.textContent=reportStatusText(report.status);detail.textContent=[report.severity?'Prioritas: '+report.severity.toUpperCase():'',report.analysis||'',report.reason||'',report.result?'Pemeriksaan: '+report.result:''].filter(Boolean).join(' · ')||'Laporan tersimpan. Menunggu hasil pemeriksaan.';item.status=report.status;item.updatedAt=report.updatedAt||item.updatedAt;saveReportHistory(item);}catch(error){state.textContent='STATUS BELUM DAPAT DIMUAT';detail.textContent=error.message||'Periksa koneksi, lalu coba perbarui status.';}}
+function renderReportHistory(){const host=$('reportHistory');if(!host)return;const items=getReportHistory();host.innerHTML='';if(!items.length){host.innerHTML='<div class="history-empty">Belum ada laporan.</div>';return;}items.forEach(item=>{const card=document.createElement('div');card.className='report-entry';const title=document.createElement('b');title.textContent=item.title||'Laporan bug';const meta=document.createElement('small');meta.textContent=(item.category||'Lainnya')+' · '+(item.createdAt||'');const state=document.createElement('small');state.dataset.reportState='';state.textContent=reportStatusText(item.status);const detail=document.createElement('small');detail.dataset.reportDetail='';detail.textContent='Memuat hasil pemeriksaan...';card.append(title,meta,state,detail);host.appendChild(card);refreshOneReport(item,card);});}
+$('sendReport').onclick=async()=>{const category=$('reportCategory').value,title=$('reportTitle').value.trim(),description=$('reportDescription').value.trim(),message=$('reportMessage');if(title.length<4||description.length<12){message.style.display='block';message.textContent='Isi judul minimal 4 karakter dan penjelasan minimal 12 karakter.';return;}const button=$('sendReport');button.disabled=true;button.textContent='MENGIRIM...';message.style.display='block';message.textContent='Mengirim laporan ke backend NEXBUILD MYN...';try{const data=await api('/api/bug-reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category,title,description,source:'nexbuild-myn'})});if(!data.ok||!data.trackingToken)throw new Error('Backend belum memberikan token pelacakan.');saveReportHistory({token:data.trackingToken,title,category,status:data.status||'queued',createdAt:new Date(data.createdAt||Date.now()).toLocaleString('id-ID')});$('reportTitle').value='';$('reportDescription').value='';message.textContent='Laporan berhasil dikirim dan disimpan. Kamu bisa memantau prosesnya di riwayat laporan.';renderReportHistory();}catch(error){message.textContent='Laporan gagal dikirim: '+(error.message||'Periksa koneksi dan coba lagi.');}finally{button.disabled=false;button.textContent='KIRIM LAPORAN';}};
+$('refreshReports').onclick=()=>renderReportHistory();
+const HISTORY_KEY='nexbuild_myn_build_history_v1';
+function getBuildHistory(){try{const v=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');if(!Array.isArray(v))return [];const seen=new Set(),clean=[];for(const item of v){if(!item||typeof item!=='object')continue;const pkg=String(item.packageName||'').trim().toLowerCase();const name=String(item.appName||item.apkName||'').trim().toLowerCase();const key=pkg?'pkg:'+pkg:(name?'name:'+name:'job:'+(item.jobId||''));if(seen.has(key))continue;seen.add(key);clean.push(item);}if(clean.length!==v.length)localStorage.setItem(HISTORY_KEY,JSON.stringify(clean.slice(0,50)));return clean.slice(0,50);}catch(e){return [];}}
+function saveBuildHistory(item,replaceJobId){try{const list=getBuildHistory();const pkg=String(item.packageName||'').trim().toLowerCase();const name=String(item.appName||item.apkName||'').trim().toLowerCase();let index=replaceJobId?list.findIndex(x=>x.jobId===replaceJobId):-1;if(index<0&&pkg)index=list.findIndex(x=>String(x.packageName||'').trim().toLowerCase()===pkg);if(index<0&&!pkg&&name)index=list.findIndex(x=>String(x.appName||x.apkName||'').trim().toLowerCase()===name);if(index<0)index=list.findIndex(x=>x.jobId===item.jobId);if(index>=0){const previous=list[index];list.splice(index,1);list.unshift({...previous,...item});}else list.unshift(item);const seen=new Set(),clean=[];for(const entry of list){const entryPkg=String(entry.packageName||'').trim().toLowerCase();const entryName=String(entry.appName||entry.apkName||'').trim().toLowerCase();const key=entryPkg?'pkg:'+entryPkg:(entryName?'name:'+entryName:'job:'+(entry.jobId||''));if(seen.has(key))continue;seen.add(key);clean.push(entry);}localStorage.setItem(HISTORY_KEY,JSON.stringify(clean.slice(0,50)));}catch(e){console.warn('Riwayat build tidak dapat disimpan:',e);}}
+function requestNexbuildDownload(url){if(!url||url==='#'){show('Link unduhan belum tersedia.','err');return false;}try{const target=new URL(url,API_BASE);const base=new URL(API_BASE);if(target.origin!==base.origin||target.pathname!=='/api/download'||! /^[a-f0-9]{40}$/.test(target.searchParams.get('jobId')||'')){show('Link APK tidak valid. Muat ulang riwayat lalu coba lagi.','err');return false;}const safeUrl=target.href;const tab=window.open(safeUrl,'_blank');if(!tab){const link=document.createElement('a');link.href=safeUrl;link.target='_blank';link.rel='noopener';link.style.display='none';document.body.appendChild(link);link.click();link.remove();}show('Mengunduh file APK langsung. Periksa menu Download di perangkat.','ok');return true;}catch(e){show('Link unduhan tidak dapat dibuka. Muat ulang halaman dan coba lagi.','err');return false;}}
+function editBuildHistory(item){if(!item)return;if(!item.jobId||!/^[a-f0-9]{40}$/.test(item.jobId)){show('Source build lama tidak tersedia untuk diedit.','err');return;}editMode={jobId:item.jobId,appName:item.appName||'',packageName:item.packageName||'com.myn.aplikasiku'};$('appName').value=editMode.appName;$('packageName').value=editMode.packageName;$('packageName').disabled=true;$('prompt').value='';$('prompt').placeholder='Tulis perubahan yang ingin diterapkan pada aplikasi lama...';$('count').textContent='0';switchPage('Builder');$('appName').scrollIntoView({behavior:'smooth',block:'center'});show('MODE EDIT AKTIF: source APK lama termasuk HTML/CSS/JS akan dimuat. Tulis perubahan saja, lalu tekan START.','ok');}
+function renderBuildHistory(){const list=$('historyList');if(!list)return;const items=getBuildHistory();list.innerHTML='';if(!items.length){list.innerHTML='<div class="history-empty">Belum ada build berhasil yang tersimpan.</div>';return;}items.forEach(item=>{const card=document.createElement('div');card.className='history-item';const name=document.createElement('b');name.textContent=item.appName||item.apkName||'Aplikasi Android';const meta=document.createElement('div');meta.className='history-meta';meta.textContent='APK: '+(item.apkName||'-')+' | Package: '+(item.packageName||'-')+' | '+(item.date||'-')+' | '+(item.size||'Ukuran tidak tersedia');const note=document.createElement('div');note.className='history-meta';note.textContent='Build tersimpan. Kamu bisa mengunduh APK langsung atau memuat kembali detail proyek untuk diedit.';const actions=document.createElement('div');actions.className='history-actions';const link=document.createElement('a');link.className='history-download';const downloadUrl=item.url||(item.jobId?API_BASE+'/api/download?jobId='+encodeURIComponent(item.jobId):'');link.href=downloadUrl||'#';link.textContent='↓ DOWNLOAD APK';link.setAttribute('role','button');link.rel='noopener';link.addEventListener('click',ev=>{ev.preventDefault();if(!downloadUrl||new URL(downloadUrl,API_BASE).origin!==API_BASE||new URL(downloadUrl,API_BASE).pathname!=='/api/download'||!/^[a-f0-9]{40}$/.test(new URL(downloadUrl,API_BASE).searchParams.get('jobId')||'')){show('Link ZIP riwayat ini tidak valid. Build ulang untuk mendapatkan tautan baru.','err');return;}requestNexbuildDownload(downloadUrl);});const edit=document.createElement('button');edit.type='button';edit.className='history-edit';edit.textContent='✎ EDIT';edit.title=item.prompt?'Muat detail proyek lama':'Muat nama dan package; prompt perlu diisi manual untuk riwayat lama';edit.addEventListener('click',()=>editBuildHistory(item));actions.append(link,edit);card.append(name,meta,note,actions);list.appendChild(card);});}
+let iconBase64='',generatedFiles=[],activeController=null,stopRequested=false,editMode=null,tokenUsage={input:0,output:0,total:0}; function recordUsage(usage){if(!usage)return;tokenUsage.input+=Number(usage.promptTokens||0);tokenUsage.output+=Number(usage.completionTokens||0);tokenUsage.total+=Number(usage.totalTokens||0);$('tokenUsed').textContent=tokenUsage.total.toLocaleString('id-ID');$('tokenBreakdown').innerHTML='Input '+tokenUsage.input.toLocaleString('id-ID')+' · Output '+tokenUsage.output.toLocaleString('id-ID')+'<br>Data aktual provider';$('tokenMeter').style.width=Math.min(100,tokenUsage.total/10000*100)+'%';} function setStage(active){const ids=['stageAnalyze','stageCode','stageCheck','stageBuild','stageDone'];const index=ids.indexOf(active);ids.forEach((id,i)=>{$(id).classList.toggle('done',i<index);$(id).classList.toggle('active',i===index);});} /* Tombol START/STOP terpisah dihapus; proses dimulai dari tombol buat aplikasi. */; function logProgress(message,state='active'){const clean=String(message||'');if(/menjaga batas output AI sebelum menulis file|batas output AI.*lanjut dalam|file akan dibuat/i.test(clean))return; $('liveCoding').style.display='block';$('liveBadge').textContent=state==='done'?'SELESAI':state==='error'?'GAGAL':'BERJALAN';const stamp=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});const el=document.createElement('div');el.className=state;el.textContent='['+stamp+'] '+message;$('progressLog').appendChild(el);$('progressLog').scrollTop=$('progressLog').scrollHeight;} function selectSource(index){const file=generatedFiles[index];if(!file)return;$('codeFiles').value=String(index);$('codeView').textContent=file.content||file.code||'// Kosong';document.querySelectorAll('.file-item').forEach((el,i)=>el.classList.toggle('active',i===index));} function renderCodeFiles(files){generatedFiles=Array.isArray(files)?files:[];const picker=$('codeFiles'),list=$('fileList');picker.innerHTML='';list.innerHTML='';generatedFiles.forEach((file,index)=>{const path=file.path||('file-'+(index+1));const option=document.createElement('option');option.value=String(index);option.textContent=path;picker.appendChild(option);const item=document.createElement('button');item.type='button';item.className='file-item';item.innerHTML='';const name=document.createElement('span');name.textContent=path;const state=document.createElement('small');state.textContent='● SOURCE SIAP';item.appendChild(name);item.appendChild(state);item.onclick=()=>selectSource(index);list.appendChild(item);});$('fileCount').textContent=generatedFiles.length+' FILE';if(generatedFiles.length){selectSource(0);logProgress(generatedFiles.length+' file source berhasil dibuat.','done');}else{$('codeView').textContent='// Belum ada file kode.';list.innerHTML='<div class="hint">Belum ada file source.</div>';}} $('codeFiles').addEventListener('change',()=>selectSource(Number($('codeFiles').value)));
+$('prompt').addEventListener('input',()=> $('count').textContent=$('prompt').value.length);
+$('download').addEventListener('click',event=>{event.preventDefault();const url=$('download').href;if(!url||url.endsWith('#')){show('Link APK belum tersedia. Pastikan build sudah selesai.','err');return;}requestNexbuildDownload(url);});
+$('gallery').onclick=()=> $('galleryInput').click();
+$('galleryInput').onchange=e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>1024*1024){show('Pilih PNG, JPG, atau WebP dengan ukuran maksimal sekitar 1 MB.','err');e.target.value='';return;}
+ const reader=new FileReader();reader.onload=()=>{iconBase64=reader.result;$('preview').innerHTML='<img alt="Ikon aplikasi" src="'+iconBase64+'">';$('imageName').textContent=file.name;};reader.readAsDataURL(file);
+};
+$('removeImage').onclick=()=>{iconBase64='';$('preview').textContent='N';$('imageName').textContent='Belum ada gambar dipilih';$('galleryInput').value='';};
+function show(message,type){$('status').className='status show '+type;$('status').textContent=message;}
+function setBusy(value){$('build').disabled=value;$('build').textContent=value?'STARTED...':'✦ START';/* kontrol terpisah dihapus */}
+function formatBytes(bytes){if(!Number.isFinite(bytes)||bytes<=0)return 'Tidak tersedia';const units=['B','KB','MB','GB'];let value=bytes,index=0;while(value>=1024&&index<units.length-1){value/=1024;index++;}return value.toFixed(index===0?0:2)+' '+units[index];}
+function showResult(name,pkg,summary){$('result').style.display='block';$('metaName').textContent=name;$('metaPackage').textContent=pkg;$('metaSize').textContent='Menunggu build selesai';$('summary').textContent=summary||'Proyek Android sedang dikompilasi.';$('result').scrollIntoView({behavior:'smooth',block:'start'});}
+async function api(path,options={}){
+ const target=/^https:\/\//i.test(path)?path:API_BASE+path;
+ const opts={...options,headers:{...(options.headers||{})}};if(activeController&&!opts.signal)opts.signal=activeController.signal;
+ const response=await fetch(target,{cache:'no-store',...opts});
+ let data={};try{data=await response.json();}catch{}
+ if(!response.ok){const message=data.error||'Server gagal memproses permintaan.';const err=new Error(message);err.code=data.code||'HTTP_'+response.status;err.status=response.status;err.retryAfterSeconds=Number(data.retryAfterSeconds||response.headers.get('Retry-After')||60);throw err;}
+ return data;
+}
+async function refreshPublicQueue(){
+ try{
+  const data=await api('/api/build-queue');
+  if(!data||!Array.isArray(data.jobs))throw new Error('Format antrean tidak valid');
+  $('queueWaiting').textContent=Number(data.waitingCount||0);
+  $('queueProcessing').textContent=Number(data.processingCount||0);
+  $('queueTotal').textContent=Number(data.activeCount||0);
+  $('queueLiveBadge').textContent='LIVE · '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  const list=$('publicQueueList');list.innerHTML='';
+  if(!data.jobs.length){list.innerHTML='<div class="queue-empty">Belum ada aplikasi yang menunggu build. Antrean kosong.</div>';return;}
+  data.jobs.forEach((job,index)=>{
+   const item=document.createElement('div');item.className='queue-job';
+   const number=document.createElement('span');number.className='queue-number';number.textContent=job.status==='queued'?'#'+job.position:'⚙';
+   const info=document.createElement('div');
+   const name=document.createElement('b');name.textContent=job.appName||'Aplikasi Android';
+   const meta=document.createElement('small');meta.textContent='JOB '+String(job.id||'').toUpperCase()+' · '+(job.status==='queued'?'Menunggu giliran #'+job.position:job.status==='processing'?'Worker sedang menyiapkan build':'Dikirim ke GitHub Actions');
+   info.appendChild(name);info.appendChild(meta);
+   const status=document.createElement('span');status.className='queue-status'+(job.status!=='queued'?' building':'');status.textContent=job.status==='queued'?'MENUNGGU':job.status==='processing'?'DIPROSES':'BUILDING';
+   item.appendChild(number);item.appendChild(info);item.appendChild(status);list.appendChild(item);
+  });
+ }catch(error){
+  $('queueLiveBadge').textContent='OFFLINE';
+  $('publicQueueList').innerHTML='<div class="queue-empty">Antrean belum dapat dimuat. Akan dicoba kembali otomatis.</div>';
+ }
+}
+refreshPublicQueue();
+setInterval(refreshPublicQueue,5000);
+async function waitForBuild(jobId,replaceHistoryJobId=null){
+ const started=Date.now();let lastStage='';
+ $('jobApkName').textContent=$('appName').value.trim()||'Aplikasi Android';$('jobIdView').textContent=jobId.slice(0,12)+'…';$('jobState').textContent='MASUK ANTREAN';
+ $('queueMessage').textContent='Job diterima backend. Memantau posisi antrean dan status worker setiap 5 detik.';
+ while(Date.now()-started<20*60*1000){
+  const data=await api('/api/build-status?jobId='+encodeURIComponent(jobId));
+  const stage=data.stage||data.message||'Memproses pekerjaan';
+  $('jobStage').textContent=stage;
+  $('jobAttempts').textContent=String(data.attempts??'—');
+  $('jobState').textContent=String(data.status||'QUEUED').toUpperCase();
+  if(Number.isFinite(Number(data.queuePosition))&&data.queuePosition>0){
+    $('queuePosition').textContent='#'+data.queuePosition;
+    $('queueMeter').style.width=Math.max(5,100/Math.max(1,Number(data.queuePosition)))+'%';
+    $('queueMessage').textContent='Posisi antrean '+data.queuePosition+'. Worker akan mengambil job sesuai urutan antrean.';
+  }else if(data.status==='processing'){
+    $('queuePosition').textContent='DIPROSES';
+    $('queueMeter').style.width='55%';
+    $('queueMessage').textContent='Worker Hatchable sedang menyiapkan source project dan mengirim commit ke GitHub.';
+  }else if(data.status==='queued'){
+    $('queuePosition').textContent='MENUNGGU';
+    $('queueMeter').style.width='3%';
+    $('queueMessage').textContent=data.message||'Menunggu GitHub Actions memulai build.';
+  }else{
+    $('queuePosition').textContent='AKTIF';
+    $('queueMeter').style.width=data.status==='in_progress'?'75%':'65%';
+    $('queueMessage').textContent=data.message||'Job sudah diteruskan ke GitHub Actions.';
+  }
+  if(stage!==lastStage){logProgress('BUILD STATUS: '+stage);lastStage=stage;}
+  if(data.status==='completed'&&data.conclusion==='success'&&data.downloadUrl){
+   $('buildBadge').textContent='APK SIAP';$('jobState').textContent='BERHASIL';$('jobStage').textContent='APK berhasil dibangun';$('queuePosition').textContent='SELESAI';$('queueMeter').style.width='100%';$('queueMessage').textContent='Artifact build ditemukan dan siap diunduh.';
+   $('metaName').textContent=data.apkName||('NEXBUILD-MYN-'+jobId.slice(0,8)+'.apk');$('metaSize').textContent=formatBytes(Number(data.artifactSizeBytes||0));$('summary').textContent='APK berhasil dikompilasi. Unduh arsip hasil build, lalu ekstrak untuk mengambil file APK.';
+   $('download').href=API_BASE+'/api/download?jobId='+encodeURIComponent(jobId);$('download').setAttribute('download','NEXBUILD-MYN-'+jobId.slice(0,8)+'.zip');$('download').classList.add('show');$('downloadHint').style.display='block';
+   saveBuildHistory({jobId,appName:$('appName').value.trim(),apkName:data.apkName||('NEXBUILD-MYN-'+jobId.slice(0,8)+'.apk'),packageName:$('packageName').value.trim(),prompt:$('prompt').value.trim(),date:new Date().toLocaleString('id-ID'),size:formatBytes(Number(data.artifactSizeBytes||0)),url:API_BASE+'/api/download?jobId='+encodeURIComponent(jobId)},replaceHistoryJobId);if(replaceHistoryJobId){renderBuildHistory();logProgress('Riwayat aplikasi lama diperbarui. Tanggal dan waktu diganti, tombol DOWNLOAD ZIP tetap tersedia.','done');}
+   show('Berhasil! Build Android selesai.','ok');logProgress('NEXBUILD MYN SELESAI MEMBANGUN APK. FILE SIAP DIUNDUH.','done');return;
+  }
+  if(data.status==='failed'||(data.status==='completed'&&data.conclusion!=='success')){ $('jobState').textContent='GAGAL';$('queueMessage').textContent=data.message||'Build gagal diproses.';throw new Error('APK belum berhasil dibuat. '+(data.message||'Silakan periksa log build.'));}
+  if(data.status==='completed'&&data.conclusion==='success'&&!data.downloadUrl)throw new Error(data.message||'Build selesai, tetapi artifact APK belum ditemukan.');
+  $('buildBadge').textContent='BUILD '+(data.status||'QUEUED').toUpperCase();
+  $('summary').textContent='Job '+jobId.slice(0,8)+' sedang diproses: '+stage;
+  show('Status backend diperbarui. '+stage,'wait');
+  await new Promise(resolve=>setTimeout(resolve,5000));
+ }
+ throw new Error('Build belum selesai setelah 20 menit. Periksa status GitHub Actions.');
+}
+$('build').onclick=async()=>{
+ const appName=$('appName').value.trim(),packageName=$('packageName').value.trim(),prompt=$('prompt').value.trim();
+ if(!appName||!prompt)return show('Isi nama aplikasi dan prompt terlebih dahulu.','err');
+ if(!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*){1,8}$/.test(packageName))return show('Format package tidak valid. Contoh: com.myn.notes','err');
+ stopRequested=false;tokenUsage={input:0,output:0,total:0};recordUsage({});['stageAnalyze','stageCode','stageCheck','stageBuild','stageDone'].forEach(id=>$(id).classList.remove('active','done'));$('stageAnalyze').innerHTML='01<br>CEK KEAMANAN';$('liveCoding').style.display='block';$('jobApkName').textContent=appName;$('jobStage').textContent='Memeriksa keamanan prompt';$('jobState').textContent='DIMULAI';$('liveBadge').textContent='BERJALAN';$('liveCoding').scrollIntoView({behavior:'smooth',block:'start'});activeController=new AbortController();setBusy(true);$('download').classList.remove('show');$('downloadHint').style.display='none';$('buildBadge').textContent='NEXBUILD';$('progressLog').textContent='';$('codeView').textContent='// Menunggu file source dari NEXBUILD...';$('codeFiles').innerHTML='<option value="">Menunggu file...</option>';$('fileCount').textContent='0 FILE';logProgress('NEXBUILD memeriksa keamanan permintaan...');
+ show('MEMERIKSA KEAMANAN PROMPT...','wait');showResult(appName,packageName,'Memeriksa keamanan permintaan sebelum proses NEXBUILD dimulai.');$('liveCoding').scrollIntoView({behavior:'smooth',block:'start'});
+ try{
+  const gate=await api('/api/prompt-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({appName,prompt})});
+  if(!gate||gate.allowed!==true)throw new Error('Prompt tidak diizinkan.');
+  if(editMode){
+   const source=editMode;
+   $('jobStage').textContent='Memuat source APK lama';$('stageAnalyze').innerHTML='01<br>EDIT SOURCE';setStage('stageAnalyze');
+   show('NEXBUILD MYN SEDANG MEMUAT SOURCE APK LAMA TERMASUK HTML/CSS/JS...','wait');logProgress('Membaca source proyek lama untuk diedit, bukan membuat proyek baru...');
+   const edited=await api('/api/edit-project',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'apk',appName,packageName,prompt,sourceJobId:source.jobId})});
+   recordUsage(edited.usage);
+   if(!Array.isArray(edited.files)||!edited.files.some(f=>f.path==='java/'+packageName.replace(/\\./g,'/')+'/MainActivity.java'))throw new Error('Hasil edit belum memiliki MainActivity.java lengkap.');
+   if(!edited.files.some(f=>f.path==='assets/www/index.html'))throw new Error('HTML lama tidak ikut dipertahankan. Build dibatalkan agar source tidak hilang.');
+   renderCodeFiles(edited.files);setStage('stageCheck');logProgress('Source APK lama berhasil diedit: '+edited.fileCount+' file termasuk HTML/CSS/JS.','done');
+   $('summary').textContent=edited.summary||'Source proyek lama berhasil diperbarui.';
+   setStage('stageBuild');$('buildBadge').textContent='MENGIRIM';show('Source hasil edit siap. NEXBUILD MYN sedang memasukkan versi terbaru ke antrean build...','wait');
+   const built=await api('/api/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({appName,packageName,prompt,files:edited.files,iconBase64})});
+   if(!built.jobId)throw new Error('Backend build belum memberikan ID pekerjaan.');
+   editMode=null;$('buildBadge').textContent='ANTRI BUILD';logProgress('Versi edit masuk antrean build. HTML/CSS/JS dan Java dikirim bersama.');
+   await waitForBuild(built.jobId,source.jobId);setStage('stageDone');return;
+  }
+  $('jobStage').textContent='NEXBUILD memeriksa prompt';$('stageAnalyze').innerHTML='01<br>ANALISIS NEXBUILD';setStage('stageAnalyze');
+  show('NEXBUILD MYN SEDANG MEMERIKSA PERMINTAAN...','wait');showResult(appName,packageName,'NEXBUILD MYN sedang menyiapkan rancangan proyek Android.');
+  const waitQuota=async(seconds,label)=>{const delay=Math.max(1000,Math.min(180000,(Number(seconds)||60)*1000));logProgress('NEXBUILD sedang memproses. Sistem mencoba kembali otomatis.','active');await new Promise(resolve=>setTimeout(resolve,delay));};
+  // Alur NEXBUILD: perencanaan proyek -> penulisan source -> antrean build -> status -> ZIP.
+  logProgress('NEXBUILD MYN SEDANG MENYUSUN RENCANA PROYEK ANDROID...');
+  let plan;
+  let planAttempt=0;while(!plan&&planAttempt<20){try{plan=await api('/api/generate-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({appName,packageName,prompt})});recordUsage(plan.usage);}catch(err){if(err&&['GROQ_RATE_LIMIT','PLAN_RATE_LIMIT'].includes(err.code)&&planAttempt<19){planAttempt++;await waitQuota(Number(err.retryAfterSeconds)||60,'Perencanaan proyek');continue;}throw err;}}
+  if(!Array.isArray(plan.files)||!plan.files.length)throw new Error('NEXBUILD belum menghasilkan rencana file proyek.');setStage('stageCode');
+  $('summary').textContent=plan.summary||'Rencana proyek selesai. NEXBUILD mulai menulis file satu per satu.';
+  const stagedFiles=[];
+  // Mulai menulis file segera; jangan menunggu reset kuota secara paksa.
+  for(let i=0;i<plan.files.length;i++){
+    const task=plan.files[i];
+    logProgress('NEXBUILD MYN SEDANG MEMBUAT SOURCE '+(i+1)+'/'+plan.files.length+': '+task.path);
+    let result=null,attempt=0;
+    // Retry quota untuk FILE YANG SAMA; stagedFiles tetap tersimpan sehingga file sukses tidak dibuat ulang.
+    while(!result&&attempt<20){
+      try{
+        result=await api('/api/generate-file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({appName,packageName,prompt,summary:plan.summary,design:plan.design,file:task,contextFiles:stagedFiles})});recordUsage(result.usage);
+      }catch(err){
+        if(err&&['GROQ_RATE_LIMIT','GROQ_OUTPUT_CAPACITY','SERVER_BUSY','FILE_RATE_LIMIT'].includes(err.code)&&attempt<19){
+          attempt++;
+          const retrySeconds=Math.max(10,Math.min(300,Number(err.retryAfterSeconds)||60));
+          show('Layanan NEXBUILD sedang sibuk. Proses akan melanjutkan file '+task.path+' secara otomatis.','wait');
+          await waitQuota(retrySeconds,'File '+(i+1)+'/'+plan.files.length);
+          continue;
+        }
+        throw err;
+      }
+    }
+    if(!result)throw new Error('File '+task.path+' belum berhasil dibuat setelah beberapa percobaan otomatis. File yang sudah selesai tetap dipertahankan selama sesi ini.');
+    if(!result||!result.file||!result.file.content)throw new Error('File '+task.path+' belum berhasil dibuat.');
+    stagedFiles.push(result.file);
+    renderCodeFiles(stagedFiles);
+    logProgress('File '+(i+1)+'/'+plan.files.length+' selesai: '+task.path,'done');
+    // Lanjut ke file berikutnya tanpa jeda buatan.
+  }
+  setStage('stageCheck');logProgress('NEXBUILD MYN SEDANG MEMERIKSA SOURCE DAN KELENGKAPAN FILE...');const generated={files:stagedFiles,summary:plan.summary};
+  renderCodeFiles(generated.files);
+  logProgress('Semua file selesai. Menyiapkan proses pembuatan APK...');
+  $('summary').textContent=generated.summary||'Semua file proyek berhasil dibuat.';
+  setStage('stageBuild');$('buildBadge').textContent='MENGIRIM';
+  show('NEXBUILD berhasil menyiapkan source code. Sistem sedang membangun APK...','wait');logProgress('NEXBUILD MYN SEDANG MENYIAPKAN '+generated.files.length+' FILE UNTUK MEMBANGUN APK...');
+  const built=await api('/api/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({appName,packageName,files:generated.files,iconBase64})});
+  if(!built.jobId)throw new Error('Backend build belum memberikan ID pekerjaan.');
+  $('buildBadge').textContent='ANTRI BUILD';logProgress('NEXBUILD MYN MASUK ANTREAN. PROSES PEMBANGUNAN APK DIMULAI...');
+  await waitForBuild(built.jobId);setStage('stageDone');
+ }catch(error){
+  if(stopRequested||error?.name==='AbortError'){ $('buildBadge').textContent='DIHENTIKAN'; show('Proses dihentikan. Kamu bisa menekan START untuk memulai lagi.','wait'); logProgress('Proses dihentikan oleh pengguna.','error'); return; }
+  const msg=String(error&&error.message||'Terjadi kesalahan.');
+  if(error&&error.code==='PROMPT_SECURITY_BLOCKED'){
+   ['stageAnalyze','stageCode','stageCheck','stageBuild','stageDone'].forEach(id=>$(id).classList.remove('active','done'));
+   $('stageAnalyze').innerHTML='01<br>DITOLAK';$('buildBadge').textContent='DITOLAK';$('jobState').textContent='DITOLAK';$('jobStage').textContent='Prompt ditolak oleh pemeriksaan keamanan NEXBUILD';$('liveBadge').textContent='DITOLAK';
+   logProgress('PROMPT DITOLAK OLEH PEMERIKSAAN KEAMANAN NEXBUILD. PROSES BUILD TIDAK DIJALANKAN.','error');show(msg,'err');return;
+  }
+  $('buildBadge').textContent='BELUM SELESAI';
+  logProgress('Proses pembuatan APK belum berhasil.','error');
+  if(error&&error.code==='OUTPUT_TRUNCATED')show('Output source melewati batas pemrosesan NEXBUILD. Proyek belum dikirim ke GitHub. Coba lagi dengan deskripsi yang lebih terstruktur; fitur yang diminta tidak sengaja dihapus. Detail: '+msg,'err');
+  else if(/GROQ_TIMEOUT|Groq.*504|HTTP 504/i.test(msg))show('NEXBUILD sedang sibuk memproses. Silakan coba kembali sebentar lagi.','err');
+  else if(error&&['GROQ_OUTPUT_CAPACITY','GROQ_RATE_LIMIT','SERVER_BUSY','REQUEST_RATE_LIMITED'].includes(error.code))show('Layanan AI sedang sibuk. Silakan coba kembali sebentar lagi.','err');
+  else if(/GROQ_API_KEY_NOT_CONFIGURED|GROQ_API_KEY/i.test(msg))show('API key Groq belum terbaca oleh backend. Periksa secret GROQ_API_KEY di Setup Hatchable; jangan kirim key ke chat.','err');
+  else if(/GitHub|build worker|GITHUB_TOKEN|artifact|Actions|Build Android gagal/i.test(msg))show('NEXBUILD menerima respons, tetapi APK belum berhasil dibuat. Silakan coba lagi beberapa saat.','err');
+  else show(msg,'err');
+ }finally{setBusy(false);activeController=null;if(!editMode)$('packageName').disabled=false;}
+};
+
+/* WEBSITE BUILDER UI — separated from the existing APK pipeline */
+let webVisibility='public';
+function setBuilderMode(mode){
+ const web=mode==='web';
+ document.body.classList.toggle('mode-web',web);
+ $('modeApk').classList.toggle('active',!web);
+ $('modeWeb').classList.toggle('active',web);
+ $('tabBuilder').classList.add('active');
+ $('tabInfo').classList.remove('active');
+ $('tabHistory').classList.remove('active');
+ document.body.classList.remove('show-info','show-history');
+}
+$('modeApk').addEventListener('click',()=>setBuilderMode('apk'));
+$('modeWeb').addEventListener('click',()=>setBuilderMode('web'));
+$('webSlug').addEventListener('input',()=>{
+ const clean=$('webSlug').value.toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/--+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+ if(clean!==$('webSlug').value)$('webSlug').value=clean;
+});
+$('webPrompt').addEventListener('input',()=>$('webCount').textContent=$('webPrompt').value.length);
+function setWebVisibility(value){
+ webVisibility=value;
+ $('webPublic').classList.toggle('active',value==='public');
+ $('webPrivate').classList.toggle('active',value==='private');
+ $('webVisibilityHint').textContent=value==='public'
+ ?'Publik: siapa pun yang memiliki alamat dapat membuka website.'
+ :'Private: akses harus dibatasi di backend/server, bukan sekadar menyembunyikan alamat.';
+}
+$('webPublic').addEventListener('click',()=>setWebVisibility('public'));
+$('webPrivate').addEventListener('click',()=>setWebVisibility('private'));
+$('webCreate').addEventListener('click',()=>{
+ const name=$('webName').value.trim(),slug=$('webSlug').value.trim(),prompt=$('webPrompt').value.trim();
+ const status=$('webStatus');
+ status.className='web-status show';
+ if(!name||!slug||!prompt){status.textContent='Lengkapi nama website, alamat, dan prompt terlebih dahulu.';return;}
+ if(!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(slug)){status.textContent='Alamat hanya boleh berisi huruf kecil, angka, dan tanda hubung di tengah.';return;}
+ status.textContent='Form website sudah siap, tetapi backend website dan wildcard subdomain belum tersedia. Website belum dibuat dan alamat '+slug+'.hatchable.site belum aktif. Backend perlu ditambahkan sebelum tombol ini dapat menjalankan build website.';
+});
+
+</script>
+<a id="hb-badge" href="https://hatchable.com/?utm_source=badge&amp;utm_medium=app&amp;utm_content=mayon-ai-builder" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efe2;background:#1f1b14;padding:7px 11px 7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);"><svg width="14" height="14" viewBox="51 70 410 410" aria-hidden="true" style="display:block;flex:none"><path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#f5b840"/><path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#1f1b14" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/></svg>Built on Hatchable</a></body></html>
