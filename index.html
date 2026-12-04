@@ -445,13 +445,24 @@ function setWebVisibility(value){
 }
 $('webPublic').addEventListener('click',()=>setWebVisibility('public'));
 $('webPrivate').addEventListener('click',()=>setWebVisibility('private'));
-$('webCreate').addEventListener('click',()=>{
+$('webCreate').addEventListener('click',async()=>{
  const name=$('webName').value.trim(),slug=$('webSlug').value.trim(),prompt=$('webPrompt').value.trim();
- const status=$('webStatus');
+ const status=$('webStatus'),button=$('webCreate');
  status.className='web-status show';
  if(!name||!slug||!prompt){status.textContent='Lengkapi nama website, alamat, dan prompt terlebih dahulu.';return;}
  if(!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(slug)){status.textContent='Alamat hanya boleh berisi huruf kecil, angka, dan tanda hubung di tengah.';return;}
- status.textContent='Form website sudah siap, tetapi backend website dan wildcard subdomain belum tersedia. Website belum dibuat dan alamat '+slug+'.hatchable.site belum aktif. Backend perlu ditambahkan sebelum tombol ini dapat menjalankan build website.';
+ if(webVisibility!=='public'){status.textContent='Mode Private belum tersedia. Pilih Publik agar website dapat dibuka melalui link.';return;}
+ button.disabled=true;button.textContent='MEMBUAT WEBSITE...';status.textContent='NEXBUILD MYN sedang membuat HTML, CSS, dan JavaScript website...';
+ try{
+  const result=await api('/api/website',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,slug,prompt,visibility:webVisibility})});
+  if(!result||!result.ok||!result.url)throw new Error('Server belum memberikan link website.');
+  const url=new URL(result.url,API_BASE).href;
+  status.textContent='Website berhasil dibuat. Link publik: '+url;
+  let link=document.getElementById('webOpenResult');
+  if(!link){link=document.createElement('a');link.id='webOpenResult';link.className='btn primary full';link.style.display='block';link.style.marginTop='12px';link.style.textAlign='center';link.style.textDecoration='none';link.textContent='BUKA WEBSITE';status.insertAdjacentElement('afterend',link);}
+  link.href=url;link.target='_blank';link.rel='noopener';
+ }catch(error){status.textContent=error?.message||'Website belum berhasil dibuat. Coba lagi.';}
+ finally{button.disabled=false;button.textContent='✦ BUAT WEBSITE';}
 });
 
 </script>
