@@ -213,7 +213,7 @@ label{display:block;color:#c9dcf6;font-size:12px;font-weight:700;margin:13px 0 7
 </main>
 <footer>NEXBUILD MYN · BUILD SMART · BUILD SAFE</footer>
 <script>
-const API_BASE=window.location.origin;
+const API_BASE='https://mayon-ai-builder.hatchable.site';
 // KEY pengguna tidak digunakan.
 const $=id=>document.getElementById(id);
 function switchPage(page){document.body.classList.remove('show-info','show-history','show-report');['tabBuilder','tabInfo','tabHistory','tabReport'].forEach(id=>$(id).classList.toggle('active',id==='tab'+page));if(page==='Info')document.body.classList.add('show-info');if(page==='History'){document.body.classList.add('show-history');renderBuildHistory();}if(page==='Report'){document.body.classList.add('show-report');renderReportHistory();}}
