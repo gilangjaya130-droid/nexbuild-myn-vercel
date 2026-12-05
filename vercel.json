@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://mayon-ai-builder.hatchable.site/api/:path*"
+    },
+    {
+      "source": "/:slug",
+      "destination": "https://mayon-ai-builder.hatchable.site/api/website?slug=:slug"
     }
   ]
 }
