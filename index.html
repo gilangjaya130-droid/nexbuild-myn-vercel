@@ -213,7 +213,7 @@ label{display:block;color:#c9dcf6;font-size:12px;font-weight:700;margin:13px 0 7
 </main>
 <footer>NEXBUILD MYN · BUILD SMART · BUILD SAFE</footer>
 <script>
-const API_BASE='https://mayon-ai-builder.hatchable.site';
+const API_BASE=window.location.origin;
 // KEY pengguna tidak digunakan.
 const $=id=>document.getElementById(id);
 function switchPage(page){document.body.classList.remove('show-info','show-history','show-report');['tabBuilder','tabInfo','tabHistory','tabReport'].forEach(id=>$(id).classList.toggle('active',id==='tab'+page));if(page==='Info')document.body.classList.add('show-info');if(page==='History'){document.body.classList.add('show-history');renderBuildHistory();}if(page==='Report'){document.body.classList.add('show-report');renderReportHistory();}}
@@ -456,7 +456,7 @@ $('webCreate').addEventListener('click',async()=>{
  try{
   const result=await api('/api/website',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,slug,prompt,visibility:webVisibility})});
   if(!result||!result.ok||!result.url)throw new Error('Server belum memberikan link website.');
-  const url=new URL(result.url,API_BASE).href;
+  const url=window.location.origin+'/'+encodeURIComponent(slug);
   status.textContent='Website berhasil dibuat. Link publik: '+url;
   let link=document.getElementById('webOpenResult');
   if(!link){link=document.createElement('a');link.id='webOpenResult';link.className='btn primary full';link.style.display='block';link.style.marginTop='12px';link.style.textAlign='center';link.style.textDecoration='none';link.textContent='BUKA WEBSITE';status.insertAdjacentElement('afterend',link);}
